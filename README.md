@@ -2,9 +2,11 @@
 
 Windows Wi-Fi PCIe integration and mobile hotspot controls for SM8650-AB devices.
 
-**[Redmi K80 · zorn](https://github.com/MeowArch-open/Meowdows_sm8650AB_Wifi/tree/zorn)** · [All branches](https://github.com/MeowArch-open/Meowdows_sm8650AB_Wifi/branches)
+## Redmi K80 · zorn
 
-Use `git switch zorn` after cloning to get the complete device checkout. The branch includes its shared sources.
+The K80 uses WCN7850 with PCIe0. `net80/pci.asl` and `hot113/pci.asl` describe the normal and Wi-Fi 6 profiles. The platform fragments cover PHY setup, stream validation and the coherent CB6 path. Build both tables and the utilities with `bash build.sh`. The optional `--diagnostic` also builds the retired ZGate and ZMSI probes. Do not bind these in place of the vendor driver.
+
+`Switch114.exe` only toggles the ZH114.CFG generation marker when the ESP identity matches. The default build returns 48 without opening a volume for this operation. An ignored `hot114/local-esp.h` must define all four values for the installation, `MEOW_ESP_ID` as a GUID initializer, `MEOW_ESP_OFFSET` and `MEOW_ESP_LENGTH` in bytes, and `MEOW_ESP_SERIAL` for FAT32. The old H112 registry rollback for one specific installation is excluded.
 
 ## Shared code
 

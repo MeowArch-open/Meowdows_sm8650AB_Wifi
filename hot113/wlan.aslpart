@@ -1,0 +1,12 @@
+   // Qualcomm FastConnect 7800 at 0000:01:00.0, qcwlan 1.0.4392.1500.
+   // Advertise only the disable-flags function. Bit 0 removes EHT.
+   Device (WLAN) {
+    Name (_ADR, Zero)
+    Method (_DSM, 4, Serialized) {
+     If ((Arg0 == ToUUID ("f634f534-6147-11ec-90d6-0242ac120003")) && (Arg1 == Zero)) {
+      If (Arg2 == Zero) { Return (Buffer (4) {0x05,0,0,0}) }
+      If (Arg2 == 2) { Return (One) }
+     }
+     Return (Buffer () {0})
+    }
+   }
