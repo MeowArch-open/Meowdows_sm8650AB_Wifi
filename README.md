@@ -8,7 +8,7 @@ Use `git switch zorn` after cloning to get the complete device checkout. The bra
 
 ## Shared code
 
-The H114 utility controls Windows mobile hotspot settings. It stores the profile with Windows Credential Manager and resolves logs under the current user's LOCALAPPDATA. Run `bash build.sh` for `hot114/pkg/Hot114.exe`. Changing the adapter generation separately requires the device helper, a matching local volume profile and supporting firmware.
+The H114 utility controls Windows mobile hotspot settings. It stores the profile with Windows Credential Manager and resolves logs under the current user's LOCALAPPDATA. Run `bash build.sh` for `hotspot/pkg/Hot114.exe`. Changing the adapter generation separately requires the device helper, a matching local volume profile and supporting firmware.
 
 The Windows WLAN miniport and radio firmware come from the vendor. This tree contains the integration code we maintain. The vendor package, board data, calibration, credentials and network captures are excluded.
 

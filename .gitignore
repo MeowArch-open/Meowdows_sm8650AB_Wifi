@@ -32,9 +32,6 @@ overlay.json
 local-*.h
 .env
 .env.*
-/gpu-next/dwm/out/
-/hot114/overlay.py
-/hot114/ids.h
-**/BDD.hxx
-**/BDD_ErrorLog.hxx
-hot114/package.sha
+/hotspot/overlay.py
+/hotspot/ids.h
+/hotspot/package.sha
