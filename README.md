@@ -4,13 +4,13 @@ Windows Wi-Fi PCIe integration and mobile hotspot controls for SM8650-AB devices
 
 ## Redmi K80 · zorn
 
-The K80 uses WCN7850 with PCIe0. `net80/pci.asl` and `hot113/pci.asl` describe the normal and Wi-Fi 6 profiles. The platform fragments cover PHY setup, stream validation and the coherent CB6 path. Build both tables and the utilities with `bash build.sh`. The optional `--diagnostic` also builds the retired ZGate and ZMSI probes. Do not bind these in place of the vendor driver.
+The K80 uses WCN7850 with PCIe0. `acpi/default.asl` and `acpi/wifi6.asl` describe the normal and Wi-Fi 6 profiles. The platform fragments cover PHY setup, stream validation and the coherent CB6 path. Build both tables and the utilities with `bash build.sh`. The two tables are selectable profiles for the same driver. Integrate the PCIe and SMMU fragments under `firmware/` with the matching platform build.
 
-`Switch114.exe` only toggles the ZH114.CFG generation marker when the ESP identity matches. The default build returns 48 without opening a volume for this operation. An ignored `hot114/local-esp.h` must define all four values for the installation, `MEOW_ESP_ID` as a GUID initializer, `MEOW_ESP_OFFSET` and `MEOW_ESP_LENGTH` in bytes, and `MEOW_ESP_SERIAL` for FAT32. The old H112 registry rollback for one specific installation is excluded.
+`Switch114.exe` only toggles the ZH114.CFG generation marker when the ESP identity matches. The default build returns 48 without opening a volume for this operation. An ignored `hotspot/local-esp.h` must define all four values for the installation, `MEOW_ESP_ID` as a GUID initializer, `MEOW_ESP_OFFSET` and `MEOW_ESP_LENGTH` in bytes, and `MEOW_ESP_SERIAL` for FAT32.
 
 ## Shared code
 
-The H114 utility controls Windows mobile hotspot settings. It stores the profile with Windows Credential Manager and resolves logs under the current user's LOCALAPPDATA. Run `bash build.sh` for `hot114/pkg/Hot114.exe`. Changing the adapter generation separately requires the device helper, a matching local volume profile and supporting firmware.
+The H114 utility controls Windows mobile hotspot settings. It stores the profile with Windows Credential Manager and resolves logs under the current user's LOCALAPPDATA. Run `bash build.sh` for `hotspot/pkg/Hot114.exe`. Changing the adapter generation separately requires the device helper, a matching local volume profile and supporting firmware.
 
 The Windows WLAN miniport and radio firmware come from the vendor. This tree contains the integration code we maintain. The vendor package, board data, calibration, credentials and network captures are excluded.
 

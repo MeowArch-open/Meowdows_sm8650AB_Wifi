@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 k=${WDK_ROOT:-/tmp/zwdk/c}
 i=$k/Include/10.0.26100.0
-sed "s/'km',/'winrt','km',/" ../display/runtime/overlay15.py >overlay.py;python overlay.py "$k" >overlay.json
+sed "s/'km',/'winrt','km',/" ../tools/wdk_overlay.py >overlay.py;python overlay.py "$k" >overlay.json
 python ids.py "$i" >ids.h
 files=(hot.c)
 if [[ -f switch.c ]]; then files+=(switch.c); fi
